@@ -394,7 +394,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // Start: open cases show at once; the packed archive (closed cases, Papperskorg) is read in the background.
-go(location.hash.slice(1), false);
+go((performance.getEntriesByType('navigation')[0]?.type === 'reload') ? location.hash.slice(1) : 'cases', false);   // 2026-12-01: ny start → alltid vänstra fliken; bara omladdning (språkbyte, ny version) behåller fliken
 initData({ persist, render, status, snackbar, view: () => view });
 setTimeout(() => loadFull(S.state).catch(() => S.state).then((full) => {
   S.state = full; updateOnline();
