@@ -297,6 +297,14 @@ export const openCases = (state) => state.cases.filter((c) => !c.x).sort((a, b) 
   (!a.due ? (b.due ? 1 : 0) : !b.due ? -1 : a.due < b.due ? -1 : a.due > b.due ? 1 : 0) || (a.u < b.u ? 1 : a.u > b.u ? -1 : 0));
 export const closedCases = (state) => state.cases.filter((c) => c.x).sort((a, b) => (a.x < b.x ? 1 : a.x > b.x ? -1 : 0));
 // Passerade eller idag: röd siffra på fliken.
+// Orörda ärenden (2026-12-08): öppna ärenden som inte ändrats på STALE_DAYS dagar. 0 = inte orört.
+export const STALE_DAYS = 14;
+export const staleDays = (c, today) => (c.x || !c.u ? 0 : ((n) => (n >= STALE_DAYS ? n : 0))(daysBetween(c.u, today)));
+// Sök (2026-12-08): rubrik, beskrivning, delmål och anteckningar, utan hänsyn till stora/små bokstäver.
+export function matchCase(c, q) {
+  q = String(q || '').trim().toLowerCase();
+  return !q || [c.title, c.d || '', ...(c.s || []).map((x) => x[0]), ...(c.l || []).map((x) => x[1])].some((t) => t.toLowerCase().includes(q));
+}
 export const dueNow = (state, today) => state.cases.filter((c) => !c.x && c.due && dueDay(c) <= today).length;
 // Papperskorg: Ta bort moves a case here; it is deleted for good after trashDays (0 = never).
 export const TRASH_DAYS = [7, 30, 90, 365, 0];

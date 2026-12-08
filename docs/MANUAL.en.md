@@ -15,6 +15,8 @@ Help in the app (Settings → Help and manual) is built from this file with `too
 - Deadline: pick a date. The time is optional. ✕ removes the deadline.
 - Sub-goals: type and tap Add. Tick them off when done. The number in the list (e.g. 1/3) shows how many are done.
 - Notes: write what happened, e.g. Called, got an appointment 18/11. It gets today's date and goes on top. You can edit a note right in its box.
+- The search field above the list searches title, description, sub-goals and notes in all tasks, including done ones.
+- An open task not changed for 14 days gets 💤 in its row. Tap the 💤 line at the top to see only those, oldest first.
 
 ## Calendar
 - The Calendar tab shows one month at a time. Each task with a deadline is a dot in the task's colour on its day. Done tasks are an empty ring, overdue days have a red date.
@@ -22,6 +24,7 @@ Help in the app (Settings → Help and manual) is built from this file with `too
 - Tap a day and then **+ New task** to create a task due that day. With no day selected the task has no deadline.
 - Filter by person and colour above the calendar, as in Tasks. In another month ↺ follows the month's name: tap the name to go back to today.
 - Swipe sideways on the calendar, or tap ◀ and ▶, to change month. Tap the month's name to go back to today.
+- **Week** (the button next to the filters) shows one week at a time, one row per day. ◀ ▶ or a swipe changes week, tap the dates to come back. **Month** goes back.
 
 ## Colour
 - Tap 🎨 (or the colour dot) at the top right of the task and pick a colour. ⊘ removes the colour.

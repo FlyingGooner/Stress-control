@@ -1,6 +1,6 @@
 // Unit tests for store.js (ES module), run in Node: node tools/node-unit.mjs tools/tests/unit.test.js. Same T API as test-harness.js.
 // 2026-11-22: omgjord app (version 20) – ärenden med rubrik, beskrivning, deadline, delmål och anteckningar; mallar.
-import { defaults, validate, cleanText, exportText, importText, newCase, saveTemplate, progress, openCases, closedCases, dueNow, makeDue, validDue,
+import { staleDays, matchCase, defaults, validate, cleanText, exportText, importText, newCase, saveTemplate, progress, openCases, closedCases, dueNow, makeDue, validDue,
   trashCase, restoreCase, purgeTrash, pack, unpack, save, load, loadFull, archReady, tidyNote, shiftMonth, monthDays, VERSION } from '../../store.js';
 
 const mem = new Map();
@@ -123,4 +123,12 @@ T.test('kalender: månad framåt/bakåt över årsskiftet, dagar och tomma rutor
   const n = monthDays('2026-11'), f = monthDays('2028-02');
   T.eq([n.lead, n.days.length, n.days[0], n.days[29]], [6, 30, '2026-11-01', '2026-11-30']);
   T.eq([f.lead, f.days.length], [1, 29]);
+});
+T.test('orörda ärenden och sökning (2026-12-08)', () => {
+  const c = { id: 'a', title: 'Fixa markisen', c: '2026-11-01', u: '2026-11-10', d: 'Klammer', s: [['Ring firman', 0]], l: [['2026-11-02', 'Pratade med Bo']] };
+  T.eq(staleDays(c, '2026-11-23'), 0, '13 dagar');
+  T.eq(staleDays(c, '2026-11-24'), 14, '14 dagar');
+  T.eq(staleDays({ ...c, x: '2026-11-12' }, '2026-12-24'), 0, 'klart ärende');
+  for (const q of ['markis', 'KLAMMER', 'firman', 'bo', '']) T.ok(matchCase(c, q), q);
+  T.ok(!matchCase(c, 'cykel'), 'ingen träff');
 });

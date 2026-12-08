@@ -329,3 +329,13 @@ I18N.add({
   [/^(\d+) ärenden(.*)$/, (g, tr) => `${g[1]} task${g[1] === '1' ? '' : 's'}${g[2]}`],
 ]);
 I18N.add({ '(den här)': '(this one)' });
+I18N.add({
+  'Sök i alla ärenden, även klara': 'Search all tasks, including done', 'Sök i ärenden': 'Search tasks', 'Ingen träff.': 'No match.',
+  'Visa alla': 'Show all', 'Inga orörda ärenden.': 'No untouched tasks.', 'Vecka': 'Week', 'Månad': 'Month', 'Visa vecka': 'Show week', 'Visa månad': 'Show month',
+  'Föregående vecka': 'Previous week', 'Nästa vecka': 'Next week', '–': '–',
+}, [
+  [/^Klara \((\d+)\)$/, 'Done ($1)'],
+  [/^💤 orört (\d+) dagar$/, '💤 untouched $1 days'],
+  [/^💤 (\d+) orörda i (\d+) dagar$/, '💤 $1 untouched for $2 days'],
+  [/^Orörda i (\d+) dagar \((\d+)\)$/, 'Untouched for $1 days ($2)'],
+]);

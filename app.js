@@ -1,12 +1,12 @@
 // Task buddy – no external calls, localStorage only. See CLAUDE.md. Views in views/*.js, shared state in ui.js,
 // Bakåt-logic in nav.js. Same structure as simple-nutrition/app.js. Rendering: el()/textContent only – never innerHTML.
 // 2026-11-22: omgjord – ärenden med rubrik, beskrivning, deadline, person, delmål och logg; mallar som rätterna i Fitness buddy.
-import { save, loadFailed, cleanText, tidyNote, uid, newCase, saveTemplate, makeDue, dueNow, trashCase, restoreCase, purgeTrash, TRASH_DAYS, loadFull, setSaveErrorHandler, storageUsed, STORAGE_QUOTA, archReady, shiftMonth, roomFor, LIM, COLORS, colorName, DESC_CHARS, LOG_CHARS, TITLE_CHARS, STEP_CHARS } from './store.js';
+import { save, loadFailed, cleanText, tidyNote, uid, newCase, saveTemplate, makeDue, dueNow, trashCase, restoreCase, purgeTrash, TRASH_DAYS, loadFull, setSaveErrorHandler, storageUsed, STORAGE_QUOTA, archReady, shiftMonth, addDays, roomFor, LIM, COLORS, colorName, DESC_CHARS, LOG_CHARS, TITLE_CHARS, STEP_CHARS } from './store.js';
 import { today, S, setOpen, el, cur } from './ui.js';
 import { topLayer, layerDepth, closeTop } from './nav.js';
-import { viewCases } from './views/cases.js';
+import { viewCases, casesList } from './views/cases.js';
 import { viewArchive, archiveList } from './views/archive.js';
-import { viewCalendar } from './views/calendar.js';
+import { viewCalendar, mondayOf } from './views/calendar.js';
 import { viewTrash } from './views/trash.js';
 import { viewSettings } from './views/settings.js';
 import { initData, saveBackup, maybeAskBackup, readBackup, openImport, rememberPassword, copyPassword, ownPassword, exportCsv } from './views/data.js';
@@ -167,6 +167,7 @@ document.addEventListener('click', (ev) => { if (S.sortOpen && !ev.target.closes
 
 /* ---------- Actions: one click handler, data-act on the element ---------- */
 const archWait = () => snackbar('Arkivet läses in – försök igen om en stund', null, null, 2500);
+const refreshCases = () => document.getElementById('case-list')?.replaceChildren(...[casesList()].flat(Infinity).filter(Boolean));   // 2026-12-08: sök i Ärenden
 const refreshArch = () => document.getElementById('arch-list')?.replaceChildren(...[archiveList()].flat().filter(Boolean));
 const NEEDS_ARCH = new Set(['backupsave', 'import', 'wipe', 'trashopen', 'tempty', 'csv', 'pdel', 'tsave', 'tdel']);
 const openCase = (id) => { S.open = id; S.pick = false; S.edit = false; render(); scrollTo(0, 0); };
@@ -189,7 +190,10 @@ app.addEventListener('click', (ev) => {
       commit(); break;
     }
     case 'copen': openCase(id); return;
+    case 'cstale': S.stale = !S.stale; break;   // 2026-12-08: visa bara orörda ärenden
     case 'cmonth': S.cmonth = id === '0' ? today().slice(0, 7) : shiftMonth(S.cmonth || today().slice(0, 7), Number(id)); S.cday = null; break;   // Kalender (2026-11-27); 2026-11-28: månadsbyte visar hela månaden
+    case 'cmode': S.cmode = S.cmode === 'week' ? 'month' : 'week'; S.cweek = null; S.cday = null; break;   // 2026-12-08: Vecka/Månad
+    case 'cweek': S.cweek = id === '0' ? null : addDays(S.cweek || mondayOf(today()), 7 * Number(id)); break;
     case 'cday': S.cday = id && id !== S.cday ? id : null; break;   // tryck igen = hela månaden
     case 'cclose': S.open = null; S.draft = null; S.edit = false; break;
     case 'cedit': S.edit = true; render(); document.getElementById('c-title')?.focus(); return;   // läsläge → redigera (2026-11-28)
@@ -300,6 +304,7 @@ app.addEventListener('input', (ev) => {
   const t = ev.target;
   if (t.id === 'new-title') { S.newTitle = t.value; errText('new-error', ''); return; }
   if (t.id === 'arch-q') { S.q = t.value; refreshArch(); return; }
+  if (t.id === 'case-q') { S.cq = t.value; refreshCases(); return; }
   if (t.matches?.('textarea.case-desc, textarea.log-edit')) t.rows = Math.min(14, Math.max(t.classList.contains('case-desc') ? 3 : 1, t.value.split('\n').length + Math.floor(t.value.length / 38)));
 });
 app.addEventListener('keydown', (ev) => {
@@ -415,12 +420,14 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 // Kalender (2026-11-28): svep åt sidan på månaden byter månad.
 (() => {
   let t0 = null;
-  app.addEventListener('touchstart', (e) => { const t = e.touches[0]; t0 = e.touches.length === 1 && e.target.closest('.cal-grid, .cal-nav') ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+  app.addEventListener('touchstart', (e) => { const t = e.touches[0]; t0 = e.touches.length === 1 && e.target.closest('.cal-grid, .cal-nav, .cal-week') ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
   app.addEventListener('touchend', (e) => {
     if (!t0) return;
     const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y; t0 = null;
     if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy) || S.open) return;
-    S.cmonth = shiftMonth(S.cmonth || today().slice(0, 7), dx < 0 ? 1 : -1); S.cday = null; render();
+    if (S.cmode === 'week') S.cweek = addDays(S.cweek || mondayOf(today()), dx < 0 ? 7 : -7);   // 2026-12-08: veckovyn
+    else { S.cmonth = shiftMonth(S.cmonth || today().slice(0, 7), dx < 0 ? 1 : -1); S.cday = null; }
+    render();
   });
 })();
 // Swipe sideways on the bottom menu → the next/previous view (2026-11-17, same in all apps).

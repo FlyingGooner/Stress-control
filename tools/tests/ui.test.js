@@ -115,3 +115,26 @@ T.test('flikbyte och Bakåt stänger ett osparat Nytt ärende', async () => {
   await tab('calendar'); await tab('cases');
   T.ok(!q('#c-title') && q('.case-row'), 'listan, inte utkastet');
 });
+T.test('sök i Ärenden hittar öppna och klara (2026-12-08)', async () => {
+  const s = q('#case-q'); T.ok(s, 'sökfält');
+  s.value = 'knä'; s.dispatchEvent(new Event('input', { bubbles: true })); await T.wait();
+  T.eq(qa('#case-list .case-row .case-title').map((x) => x.textContent), ['Ont i knät']);
+  s.value = 'zzzz'; s.dispatchEvent(new Event('input', { bubbles: true })); await T.wait();
+  T.ok(/Ingen träff/.test(q('#case-list').textContent), 'ingen träff');
+  s.value = ''; s.dispatchEvent(new Event('input', { bubbles: true })); await T.wait();
+  T.ok(qa('#case-list .case-row').length >= 3, 'alla öppna igen');
+});
+T.test('kalender: veckovy (2026-12-08)', async () => {
+  await tab('calendar');
+  q('[data-act="cmode"]').click(); await T.wait();
+  T.eq(qa('.cal-wday').length, 7, 'sju dagar');
+  T.ok(q('.cal-wday.today'), 'idag markerad');
+  const h = q('.cal-mname').textContent;
+  q('[data-act="cweek"][data-id="1"]').click(); await T.wait();
+  T.ok(q('.cal-mname').textContent !== h && !q('.cal-wday.today'), 'nästa vecka');
+  q('[data-act="cweek"][data-id="0"]').click(); await T.wait();
+  T.eq(q('.cal-mname').textContent, h, 'tillbaka');
+  q('[data-act="cmode"]').click(); await T.wait();
+  T.ok(q('.cal-grid'), 'månad igen');
+  await tab('cases');
+});

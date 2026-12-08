@@ -789,3 +789,10 @@ input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; u
 .read-desc { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; margin: 4px 0 8px; padding: 12px 14px; border-radius: var(--r-md, 12px); background: var(--surface-container-high, rgba(0,0,0,.04)); }
 .read-note { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; grid-column: span 2; }
 .view-btn { display: block; width: 100%; margin-top: 8px; }
+/* Veckovy (2026-12-08) */
+.cal-mode { flex: 0 0 auto; height: 40px; }
+.cal-week { display: grid; gap: 4px; }
+.cal-wday { border-top: 1px solid var(--outline-variant, #ccc); padding-top: 2px; }
+.cal-wday .sub-h { margin: 6px 0 4px; font-size: .95rem; }
+.cal-wday.today .sub-h span:first-child { color: var(--primary); font-weight: 700; }
+.cal-wday > p { margin: 0 0 6px; }

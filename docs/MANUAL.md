@@ -15,6 +15,8 @@ Hjälp i appen (Inställningar → Hjälp och manual) byggs från den här filen
 - Deadline: välj datum. Klockslaget är valfritt. ✕ tar bort deadline.
 - Delmål: skriv och tryck Lägg till. Bocka av när de är klara. Siffran i listan (t.ex. 1/3) visar hur många som är klara.
 - Anteckningar: skriv vad som hänt, t.ex. Ringde, fick tid 18/11. Den får dagens datum och hamnar överst. Du kan ändra en anteckning direkt i rutan.
+- Sökfältet ovanför listan söker i rubrik, beskrivning, delmål och anteckningar i alla ärenden, även klara.
+- Ett öppet ärende som inte ändrats på 14 dagar får 💤 i raden. Tryck på 💤-raden överst för att se bara dem, äldst först.
 
 ## Kalender
 - Fliken Kalender visar en månad i taget. Varje ärende med deadline syns som en prick i ärendets färg på sin dag. Klara ärenden är en tom ring, försenade dagar har rött datum.
@@ -22,6 +24,7 @@ Hjälp i appen (Inställningar → Hjälp och manual) byggs från den här filen
 - Tryck på en dag och sedan **+ Nytt ärende** för att skapa ett ärende med den dagen som deadline. Utan vald dag skapas ett ärende utan deadline.
 - Filtrera på person och färg ovanför kalendern, som i Ärenden. Är du i en annan månad står ↺ efter månadens namn: tryck på namnet för att komma tillbaka till idag.
 - Svep åt sidan på kalendern, eller tryck ◀ och ▶, för att byta månad. Tryck på månadens namn för att komma tillbaka till idag.
+- **Vecka** (knappen bredvid filtren) visar en vecka i taget, en rad per dag. ◀ ▶ eller svep byter vecka, tryck på datumen för att komma tillbaka. **Månad** går tillbaka.
 
 ## Färg
 - Tryck på 🎨 (eller färgpricken) uppe till höger i ärendet och välj en färg. ⊘ tar bort färgen.

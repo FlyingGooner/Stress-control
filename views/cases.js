@@ -1,6 +1,6 @@
 // Vy: Ärenden (öppna ärenden, närmast deadline först), Nytt ärende (rubrik + mallar) och ärendet (lager – Bakåt stänger).
 // Ärendet används också från Arkiv. 2026-11-22: omgjord – rubrik, beskrivning, deadline, person, delmål och logg; allt sparas direkt.
-import { openCases, personOf, catOf, colorName, COLORS, COLOR_DOTS, progress, daysBetween, parseKey, dueDay, LOG_CHARS, DESC_CHARS, TITLE_CHARS, STEP_CHARS } from '../store.js';
+import { openCases, closedCases, archReady, staleDays, STALE_DAYS as STALE, matchCase, personOf, catOf, colorName, COLORS, COLOR_DOTS, progress, daysBetween, parseKey, dueDay, LOG_CHARS, DESC_CHARS, TITLE_CHARS, STEP_CHARS } from '../store.js';
 import { today, S, el, shortDate, longDate, cur } from '../ui.js';
 
 // Deadline som text: "idag 14:00", "imorgon", "fre", "28/11", "3 dagar sen".
@@ -15,7 +15,8 @@ const dueClass = (c) => (c.x || !c.due ? '' : dueDay(c) < today() ? ' late' : du
 
 export function caseRow(c) {
   const [done, all] = progress(c), who = personOf(S.state, c), cat = catOf(S.state, c);
-  const info = [cat?.label || null, c.x ? `✓ klar ${shortDate(c.x)}` : c.due ? `📅 ${dueText(c.due)}` : 'ingen deadline', who ? `👤 ${who.name}` : null].filter(Boolean).join(' · ');
+  const stale = staleDays(c, today());   // 2026-12-08: orörda länge syns i raden
+  const info = [cat?.label || null, c.x ? `✓ klar ${shortDate(c.x)}` : c.due ? `📅 ${dueText(c.due)}` : 'ingen deadline', who ? `👤 ${who.name}` : null, stale ? `💤 orört ${stale} dagar` : null].filter(Boolean).join(' · ');
   return el('li', { class: 'case-li' + dueClass(c) + (cat ? ` c-${cat.color}` : '') },
     el('button', { class: 'case-row', 'data-act': 'copen', 'data-id': c.id },
       el('span', { class: 'case-main' }, el('span', { class: 'case-title', text: c.title }), el('small', { class: 'case-info', text: info })),
@@ -134,19 +135,37 @@ export function caseView() {
       el('p', { class: 'muted small center', text: 'Allt sparas direkt.' })]);
 }
 
+// Listan under sökfältet (2026-12-08): utan sökord de öppna ärendena; med sökord träffar bland öppna och klara.
+export function casesList() {
+  const all = openCases(S.state), [, mine] = personFilter(all, 'pfilter'), [, list0] = catFilter(mine, 'kfilter');
+  const q = (S.cq || '').trim();
+  if (!q && S.stale) {   // 💤-knappen: bara orörda, äldst ändrade först
+    const st = list0.filter((c) => staleDays(c, today())).sort((a, b) => (a.u < b.u ? -1 : a.u > b.u ? 1 : 0));
+    return [el('div', { class: 'cal-head' }, el('h2', { class: 'sub-h', text: `Orörda i ${STALE} dagar (${st.length})` }), el('button', { class: 'link', 'data-act': 'cstale', text: 'Visa alla' })),
+      st.length ? el('ul', { class: 'cases' }, st.map(caseRow)) : el('p', { class: 'muted small', text: 'Inga orörda ärenden.' })];
+  }
+  if (!q) return list0.length ? el('ul', { class: 'cases' }, list0.map(caseRow))
+    : el('p', { class: 'muted', text: all.length ? 'Inga ärenden med det filtret.' : 'Inga öppna ärenden. Tryck + Nytt ärende för att lägga till ett.' });
+  const open = list0.filter((c) => matchCase(c, q)), done = archReady() ? closedCases(S.state).filter((c) => matchCase(c, q)) : [];
+  return [open.length ? el('ul', { class: 'cases' }, open.map(caseRow)) : null,
+    done.length ? [el('h2', { class: 'sub-h', text: `Klara (${done.length})` }), el('ul', { class: 'cases' }, done.slice(0, 50).map(caseRow))] : null,
+    !open.length && !done.length ? el('p', { class: 'muted small', text: 'Ingen träff.' }) : null];
+}
 export function viewCases() {
   if (S.open) return caseView();
-  const all = openCases(S.state), [psel, mine] = personFilter(all, 'pfilter'), [ksel, list] = catFilter(mine, 'kfilter');
+  const all = openCases(S.state), [psel] = personFilter(all, 'pfilter'), [ksel] = catFilter(all, 'kfilter');
   return [
     el('h1', { class: 'view-title', text: 'Ärenden' }),
-    (() => {   // 2026-11-23: försenade och idag syns direkt
+    (() => {   // 2026-11-23: försenade och idag syns direkt; 2026-12-08: orörda länge
       const late = all.filter((c) => c.due && dueDay(c) < today()).length, now = all.filter((c) => c.due && dueDay(c) === today()).length;
+      const stale = all.filter((c) => staleDays(c, today())).length;
       const bits = [late ? `${late} försenade` : null, now ? `${now} idag` : null].filter(Boolean);
-      return bits.length ? el('p', { class: 'muted small due-sum', text: bits.join(' · ') }) : null;
+      return bits.length || stale ? el('p', { class: 'muted small due-sum' }, bits.join(' · '), bits.length && stale ? ' · ' : '',
+        stale ? el('button', { class: 'link', 'data-act': 'cstale', text: `💤 ${stale} orörda i ${STALE} dagar` }) : null) : null;
     })(),
     psel || ksel ? el('div', { class: 'filter-row' }, psel, ksel) : null,
-    list.length ? el('ul', { class: 'cases' }, list.map(caseRow))
-      : el('p', { class: 'muted', text: all.length ? 'Inga ärenden med det filtret.' : 'Inga öppna ärenden. Tryck + Nytt ärende för att lägga till ett.' }),
+    all.length || closedCases(S.state).length ? el('input', { type: 'search', id: 'case-q', class: 'search', value: S.cq || '', placeholder: 'Sök i alla ärenden, även klara', 'aria-label': 'Sök i ärenden', autocomplete: 'off' }) : null,
+    el('div', { id: 'case-list' }, casesList()),
     el('button', { class: 'primary new-case', 'data-act': 'pickopen', text: '+ Nytt ärende' }),
   ];
 }
