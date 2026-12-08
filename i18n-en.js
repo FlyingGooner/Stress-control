@@ -328,3 +328,4 @@ I18N.add({
   [/^Högst (\d+) öppna ärenden – markera några som klara först\.$/, 'At most $1 open tasks – mark some as done first.'],
   [/^(\d+) ärenden(.*)$/, (g, tr) => `${g[1]} task${g[1] === '1' ? '' : 's'}${g[2]}`],
 ]);
+I18N.add({ '(den här)': '(this one)' });
