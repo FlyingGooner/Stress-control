@@ -796,3 +796,5 @@ input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; u
 .cal-wday .sub-h { margin: 6px 0 4px; font-size: .95rem; }
 .cal-wday.today .sub-h span:first-child { color: var(--primary); font-weight: 700; }
 .cal-wday > p { margin: 0 0 6px; }
+/* 2026-12-11: filterväljaren som sökfältet – mjuk tonad pill utan ram. */
+.filter-row .filt:not(.on) { border-color: transparent; background-color: var(--surface-container-high); }
