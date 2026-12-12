@@ -803,6 +803,8 @@ input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; u
     --on-surface: #1d1b20; --on-surface-variant: #49454e; --outline: #7a757f; --outline-variant: #cac4cf;
     --inverse-surface: #322f35; --inverse-on-surface: #f5eff7; --inverse-primary: #cfbdfe; --scrim: #000000;
     --shadow: #000000;
+    --surface: #ffffff; --surface-bright: #ffffff; --surface-dim: #dcdcdf; --surface-container-lowest: #ffffff; --surface-container-low: #f7f7f8;
+    --surface-container: #f1f1f3; --surface-container-high: #ebebed; --surface-container-highest: #e5e5e8;   /* ljust tema: alltid vit bakgrund och neutrala grå ytor, ingen färgton (användarens beslut 2026-12-12) */
     --bg: var(--surface); --card: var(--surface-container); --line: var(--outline-variant); --muted: var(--on-surface-variant);
   }
   @media (prefers-color-scheme: dark) { :root {
