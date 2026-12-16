@@ -45,18 +45,6 @@ export function personFilter(list, key) {
   return [sel, list.filter((c) => S[key] === 'all' || (S[key] === '-' ? !c.p : c.p === S[key]))];
 }
 
-// Cirkelrad överst på Ärenden (Design v6, mönster från Instagram): Alla och varje person, ring i appens färg = vald, röd = har försenade. Tryck → filtrera.
-function peopleStories(all) {
-  if (!S.state.people.length) return null;
-  const late = (f) => all.some((c) => f(c) && c.due && dueDay(c) < today());
-  const one = (id, name, ini, f) => el('button', { class: 'g-story' + (S.pfilter === id ? ' g-new' : '') + (late(f) ? ' ps-late' : ''), role: 'listitem', 'data-act': 'pstory', 'data-id': id, 'aria-pressed': String(S.pfilter === id) },
-    el('span', { class: 'g-story-ring' }, el('span', { class: 'g-story-in' }, el('span', { 'aria-hidden': 'true', 'data-no-tr': '', text: ini }), el('small', { 'data-no-tr': '', text: String(all.filter(f).length) }))),
-    el('span', { class: 'g-story-lbl', 'data-no-tr': id !== 'all' && id !== '-' ? '' : null, text: name }));
-  return el('div', { class: 'g-stories people-stories no-swipe', role: 'list', 'aria-label': 'Person' },
-    one('all', 'Alla', '👥', () => true),
-    S.state.people.map((p) => one(p.id, p.name, (p.name.trim()[0] || '?').toUpperCase(), (c) => c.p === p.id)),
-    one('-', 'Ingen', '–', (c) => !c.p));
-}
 const rows = (x, min = 1, max = 14) => Math.min(max, Math.max(min, x.split('\n').length + Math.floor(x.length / 38)));
 // Läsläge (2026-11-28): ett sparat ärende öppnas som en överskådlig sammanfattning; ✎ Ändra ger redigeringsläget.
 // Delmål går att bocka av och anteckningar att lägga till direkt, utan att gå till Ändra.
@@ -165,8 +153,7 @@ export function casesList() {
 }
 export function viewCases() {
   if (S.open) return caseView();
-  const all = openCases(S.state), [ksel] = catFilter(all, 'kfilter');
-  personFilter(all, 'pfilter');   // rättar S.pfilter; personerna visas som cirklar (v6)
+  const all = openCases(S.state), [psel] = personFilter(all, 'pfilter'), [ksel] = catFilter(all, 'kfilter');
   return [
     el('h1', { class: 'view-title', text: 'Ärenden' }),
     (() => {   // 2026-11-23: försenade och idag syns direkt; 2026-12-08: orörda länge
@@ -176,8 +163,7 @@ export function viewCases() {
       return bits.length || stale ? el('p', { class: 'muted small due-sum' }, bits.join(' · '), bits.length && stale ? ' · ' : '',
         stale ? el('button', { class: 'link', 'data-act': 'cstale', text: `💤 ${stale} orörda i ${STALE} dagar` }) : null) : null;
     })(),
-    peopleStories(all),
-    ksel ? el('div', { class: 'filter-row' }, ksel) : null,
+    psel || ksel ? el('div', { class: 'filter-row' }, psel, ksel) : null,
     all.length || closedCases(S.state).length ? el('input', { type: 'search', id: 'case-q', class: 'search', value: S.cq || '', placeholder: 'Sök i alla ärenden, även klara', 'aria-label': 'Sök i ärenden', autocomplete: 'off' }) : null,
     el('div', { id: 'case-list' }, casesList()),
     el('button', { class: 'primary new-case', 'data-act': 'pickopen', text: '+ Nytt ärende' }),

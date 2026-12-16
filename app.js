@@ -180,7 +180,6 @@ app.addEventListener('click', (ev) => {
   const touch = () => { if (c) c.u = today(); };
   switch (act) {
     // Ärenden
-    case 'pstory': if (id === 'all' || id === '-' || S.state.people.some((p) => p.id === id)) { S.pfilter = id; render(); } return;   // Design v6: cirkelraden på Ärenden
     case 'pickopen': {   // Nytt ärende (2026-11-22): öppnas direkt som ett tomt ärende; sparas när det får en rubrik
       if (!roomFor(S.state)) { snackbar(`Högst ${LIM.open} öppna ärenden – markera några som klara först.`, null, null, 4000); return; }
       S.draft = { id: uid(), title: '', c: today(), u: today() }; if (/^\d{4}-\d\d-\d\d$/.test(id || '')) S.draft.due = id; /* från Kalender: vald dag som deadline */ S.open = S.draft.id; render(); scrollTo(0, 0); document.getElementById('c-title')?.focus(); return;

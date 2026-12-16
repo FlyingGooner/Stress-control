@@ -755,7 +755,3 @@ input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; u
 
 /* Toppen tät (2026-12-12, minimalistiskt): namn och version små, på en rad (storleken i polish.css). */
 .topbar { padding-top: 6px; padding-bottom: 2px; }
-/* Design v6 (2026-12-16): personerna som cirklar överst på Ärenden; röd ring = har försenade, appens färg = vald. */
-.people-stories .g-story-in > span { font-size: 1.25rem; }
-.people-stories .ps-late .g-story-ring { background: var(--error); }
-.people-stories .g-new .g-story-ring { background: var(--primary); }
