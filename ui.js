@@ -1,5 +1,9 @@
 // Shared UI state and helpers for app.js and views/*.js. Rendering only via el() (Trusted Types).
 import { load, dateKey, parseKey } from './store.js';
+// 2026-12-16 (snabbare): toLocaleDateString med inställningar bygger en ny Intl-formaterare vid varje anrop (ca 20× långsammare).
+// dfmt återanvänder en formaterare per språk och inställningar.
+const fmts = new Map();
+export const dfmt = (d, o, l = 'sv-SE') => { const k = l + JSON.stringify(o); let f = fmts.get(k); if (!f) fmts.set(k, (f = new Intl.DateTimeFormat(l, o))); return f.format(d); };
 
 export const today = () => dateKey(new Date());
 // Mutable UI state shared by all views (one object, so modules see changes).
@@ -18,8 +22,8 @@ export const S = {
 // The open case: the unsaved draft or a saved case.
 export const cur = () => (S.draft && S.open === S.draft.id ? S.draft : S.state.cases.find((x) => x.id === S.open));
 export const setOpen = new Set();   // Inställningar: open sections (data-sec), kept across re-renders
-export const longDate = (k) => parseKey(k).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', year: 'numeric' });
-export const shortDate = (k) => parseKey(k).toLocaleDateString('sv-SE', { day: 'numeric', month: 'numeric' });
+export const longDate = (k) => dfmt(parseKey(k), { day: 'numeric', month: 'short', year: 'numeric' }, 'sv-SE');
+export const shortDate = (k) => dfmt(parseKey(k), { day: 'numeric', month: 'numeric' }, 'sv-SE');
 
 /* ---------- DOM helpers (textContent + setAttribute only – Trusted Types) ---------- */
 export function el(tag, props = {}, ...children) {

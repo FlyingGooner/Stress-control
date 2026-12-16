@@ -1,14 +1,14 @@
 // Vy: Ärenden (öppna ärenden, närmast deadline först), Nytt ärende (rubrik + mallar) och ärendet (lager – Bakåt stänger).
 // Ärendet används också från Arkiv. 2026-11-22: omgjord – rubrik, beskrivning, deadline, person, delmål och logg; allt sparas direkt.
 import { openCases, closedCases, archReady, staleDays, STALE_DAYS as STALE, matchCase, personOf, catOf, colorName, COLORS, COLOR_DOTS, progress, daysBetween, parseKey, dueDay, LOG_CHARS, DESC_CHARS, TITLE_CHARS, STEP_CHARS } from '../store.js';
-import { today, S, el, shortDate, longDate, cur } from '../ui.js';
+import { today, S, el, shortDate, longDate, cur, dfmt } from '../ui.js';
 
 // Deadline som text: "idag 14:00", "imorgon", "fre", "28/11", "3 dagar sen".
 export function dueText(due, t = today()) {
   if (!due) return '';
   const d = dueDay({ due }), n = daysBetween(t, d), time = due.length > 10 ? ' ' + due.slice(11) : '';
   const day = n < -1 ? `${-n} dagar sedan` : n === -1 ? 'igår' : n === 0 ? 'idag' : n === 1 ? 'imorgon'
-    : n < 7 ? parseKey(d).toLocaleDateString('sv-SE', { weekday: 'short' }).replace('.', '') : shortDate(d);
+    : n < 7 ? dfmt(parseKey(d), { weekday: 'short' }, 'sv-SE').replace('.', '') : shortDate(d);
   return day + time;
 }
 const dueClass = (c) => (c.x || !c.due ? '' : dueDay(c) < today() ? ' late' : dueDay(c) === today() ? ' soon' : '');

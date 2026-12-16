@@ -2,11 +2,11 @@
 // tryck på en dag = bara den dagen, tryck igen = hela månaden. Svep åt sidan på kalendern byter månad (app.js).
 // Ett ärende öppnas i samma lager som från Ärenden. Klara ärenden (arkivet) visas som en tunn ring när arkivet är inläst.
 import { openCases, closedCases, archReady, dueDay, parseKey, monthDays, addDays } from '../store.js';
-import { today, S, el, shortDate, longDate } from '../ui.js';
+import { today, S, el, shortDate, longDate, dfmt } from '../ui.js';
 import { caseRow, caseView, personFilter, catFilter } from './cases.js';
 
 const WD = () => (self.I18N?.lang() === 'en' ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['M', 'T', 'O', 'T', 'F', 'L', 'S']);
-const monthName = (m) => { const s = parseKey(m + '-01').toLocaleDateString('sv-SE', { month: 'long', year: 'numeric' }); return s[0].toUpperCase() + s.slice(1); };
+const monthName = (m) => { const s = dfmt(parseKey(m + '-01'), { month: 'long', year: 'numeric' }, 'sv-SE'); return s[0].toUpperCase() + s.slice(1); };
 
 // Veckovy (2026-12-08): sju rader, en per dag, med dagens ärenden. ◀ ▶ och svep byter vecka.
 export const mondayOf = (k) => addDays(k, -((parseKey(k).getDay() + 6) % 7));
@@ -28,7 +28,7 @@ function viewWeek(t) {
       el('div', { class: 'cal-tools' }, psel, ksel, modeBtn())),
     el('div', { class: 'cal-week' }, days.map((k) => {
       const list = shown.filter((c) => dueDay(c) === k).sort(byDue);
-      const name = parseKey(k).toLocaleDateString('sv-SE', { weekday: 'long' });
+      const name = dfmt(parseKey(k), { weekday: 'long' }, 'sv-SE');
       return el('section', { class: 'cal-wday' + (k === t ? ' today' : '') },
         el('h2', { class: 'sub-h' }, el('span', { text: name[0].toUpperCase() + name.slice(1) }), el('span', { class: 'muted', text: ' ' + shortDate(k) })),
         list.length ? el('ul', { class: 'cases' }, list.map(caseRow)) : el('p', { class: 'muted small', text: '–' }));
