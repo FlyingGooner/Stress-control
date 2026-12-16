@@ -11,9 +11,10 @@ T.test('startar i Ärenden: närmast deadline först, utan deadline sist', () =>
   T.eq(q('.case-row[data-id="c1"] .case-prog').textContent, '1/3');
 });
 T.test('personfilter', async () => {
-  change(q('select[data-act="pfilter"]'), 'p1'); await T.wait();
+  q('[data-act="pstory"][data-id="p1"]').click(); await T.wait();   // Design v6: personerna som cirklar
   T.eq(qa('.case-row').length, 1);
-  change(q('select[data-act="pfilter"]'), 'all'); await T.wait();
+  T.eq(q('[data-act="pstory"][data-id="p1"]').getAttribute('aria-pressed'), 'true');
+  q('[data-act="pstory"][data-id="all"]').click(); await T.wait();
   T.eq(qa('.case-row').length, 3);
 });
 T.test('nytt ärende: öppnas direkt, sparas först när det får en rubrik', async () => {

@@ -698,46 +698,6 @@ details[open] > :not(summary) { animation: m3e-in .35s var(--spring); }
 .color-pop .color-label { margin: 0; }
 .tpl-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 10px; }
 
-/* ==========================================================================
-   Material 3 – strikt (2026-11-23). Samma lager sist i alla appar. Följer
-   m3.material.io: knappar, dialoger, navigeringsrad, scrim och fokus.
-   Ersätter menyradens glas och dagens egna knapp- och dialogregler.
-   ========================================================================== */
-
-/* Knappar (Common buttons): helt rundade, Label large 14/20 500, ingen skugga i vila.
-   Fylld = viktigast, tonad/outlined = mellan, text = minst. */
-.btn, .btn-text, .btn-filled, .btn-danger, .primary, .weigh-save { border-radius: 999px; font-weight: 500; letter-spacing: 0.00714em; box-shadow: none; }
-.btn.text, .btn-text, button.link { border: 0; background: transparent; color: var(--primary); padding-inline: 12px; }
-.btn.text.danger, button.link.danger { color: var(--error, #ba1a1a); }
-@media (hover: hover) { .btn.text:hover, .btn-text:hover, button.link:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); } }
-.btn.text:active, .btn-text:active, button.link:active { background: color-mix(in srgb, var(--primary) 12%, transparent); }
-
-/* Dialoger (Basic dialog): surface-container-high, 28 px hörn, 24 px luft, Headline small,
-   knapparna högerställda som textknappar – Avbryt till vänster om bekräftelsen. */
-dialog { border: 0; border-radius: 28px; padding: 24px; background: var(--surface-container-high); color: var(--on-surface);
-  min-width: 280px; max-width: min(560px, calc(100vw - 48px)); box-shadow: 0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px rgb(0 0 0 / 0.3); }
-dialog h2 { font-size: 1.5rem; line-height: 2rem; font-weight: 400; letter-spacing: 0; text-transform: none; margin: 0 0 16px; color: var(--on-surface); }
-dialog p { color: var(--on-surface-variant); font-size: 0.875rem; line-height: 1.25rem; letter-spacing: 0.0178em; }
-dialog .actions, dialog .dlg-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 24px; }
-dialog .actions > button, dialog .dlg-actions > button { min-height: 40px; padding: 0 12px; border-radius: 999px; font-weight: 500; }
-dialog .actions > .btn.filled, dialog .dlg-actions > .btn-filled, dialog .dlg-actions > .btn-danger, dialog .actions > .danger-fill { padding: 0 24px; }
-dialog::backdrop { background: rgb(0 0 0 / 0.32); -webkit-backdrop-filter: none; backdrop-filter: none; }
-
-/* Navigeringsrad (Navigation bar): solid surface-container i hela bredden, 80 px,
-   aktiv flik = pill 64 × 32 i secondary-container, etikett Label medium 12/16 500. */
-#nav, .tabbar { position: fixed; inset: auto 0 0 0; max-width: none; margin: 0; border: 0; border-radius: 0; box-shadow: none;
-  background: var(--surface-container); -webkit-backdrop-filter: none; backdrop-filter: none;
-  min-height: 80px; padding: 12px 0 calc(16px + env(safe-area-inset-bottom)); display: flex; justify-content: space-around; gap: 8px; }
-#nav::before, .tabbar::before { content: none; }
-#nav button, .tabbar .tab { flex: 1; max-width: none; margin: 0; padding: 0; min-height: 52px; gap: 4px; border-radius: 0; background: none;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  font-size: 0.75rem; line-height: 1rem; font-weight: 500; letter-spacing: 0.0417em; color: var(--on-surface-variant); }
-#nav button[aria-current="page"], .tabbar .tab.on { background: none; color: var(--on-surface); font-weight: 600; }
-#nav .pill, .tabbar .tab > span:first-child { display: grid; place-items: center; width: 64px; height: 32px; border-radius: 16px; background: none; transition: background-color .2s; }
-#nav button[aria-current="page"] .pill, .tabbar .tab.on > span:first-child { background: var(--secondary-container); color: var(--on-secondary-container); }
-body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-#snackbar { bottom: calc(96px + env(safe-area-inset-bottom)); }
-
 /* Ingen markering (2026-11-29): text som inte är klickbar eller skrivbar markeras inte vid långt tryck – som en app.
    Fält att skriva i går att markera som vanligt. */
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -791,41 +751,11 @@ input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; u
 .cal-wday > p { margin: 0 0 6px; }
 /* 2026-12-11: filterväljaren som sökfältet – mjuk tonad pill utan ram. */
 .filter-row .filt:not(.on) { border-color: transparent; background-color: var(--surface-container-high); }
-/* M3-tokens:start – Material 3-färgschema (SchemeTonalSpot) genererat med Googles Material Color Utilities ur fröet #6750a4 (2026-12-12).
-   Alla färgroller enligt m3.material.io; skapas om med verktyget, ändra inte för hand. Ligger sist så att det gäller före äldre värden ovan. */
-  :root {
-    --primary: #65558f; --on-primary: #ffffff; --primary-container: #e9ddff; --on-primary-container: #4d3d75;
-    --secondary: #625b71; --on-secondary: #ffffff; --secondary-container: #e8def8; --on-secondary-container: #4a4458;
-    --tertiary: #7e5260; --on-tertiary: #ffffff; --tertiary-container: #ffd9e3; --on-tertiary-container: #633b48;
-    --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #93000a;
-    --surface: #fdf7ff; --surface-dim: #ded8e0; --surface-bright: #fdf7ff; --surface-container-lowest: #ffffff;
-    --surface-container-low: #f8f2fa; --surface-container: #f2ecf4; --surface-container-high: #ece6ee; --surface-container-highest: #e6e0e9;
-    --on-surface: #1d1b20; --on-surface-variant: #49454e; --outline: #7a757f; --outline-variant: #cac4cf;
-    --inverse-surface: #322f35; --inverse-on-surface: #f5eff7; --inverse-primary: #cfbdfe; --scrim: #000000;
-    --shadow: #000000;
-    --surface: #ffffff; --surface-bright: #ffffff; --surface-dim: #dcdcdf; --surface-container-lowest: #ffffff; --surface-container-low: #f7f7f8;
-    --surface-container: #f1f1f3; --surface-container-high: #ebebed; --surface-container-highest: #e5e5e8;
-    --on-surface: #1b1b1d; --on-surface-variant: #46464a; --outline: #76767a; --outline-variant: #c7c7cb; --inverse-surface: #303033; --inverse-on-surface: #f2f2f4;
-    /* neutrala ytor och text i ljust tema: vit bakgrund, grått, ingen ton av appens färg (användarens beslut 2026-12-12) */
-    --bg: var(--surface); --card: var(--surface-container); --line: var(--outline-variant); --muted: var(--on-surface-variant);
-  }
-  @media (prefers-color-scheme: dark) { :root {
-    --primary: #cfbdfe; --on-primary: #36275d; --primary-container: #4d3d75; --on-primary-container: #e9ddff;
-    --secondary: #cbc2db; --on-secondary: #332d41; --secondary-container: #4a4458; --on-secondary-container: #e8def8;
-    --tertiary: #efb8c8; --on-tertiary: #4a2532; --tertiary-container: #633b48; --on-tertiary-container: #ffd9e3;
-    --error: #ffb4ab; --on-error: #690005; --error-container: #93000a; --on-error-container: #ffdad6;
-    --surface: #141218; --surface-dim: #141218; --surface-bright: #3b383e; --surface-container-lowest: #0f0d13;
-    --surface-container-low: #1d1b20; --surface-container: #211f24; --surface-container-high: #2b292f; --surface-container-highest: #36343a;
-    --on-surface: #e6e0e9; --on-surface-variant: #cac4cf; --outline: #948f99; --outline-variant: #49454e;
-    --inverse-surface: #e6e0e9; --inverse-on-surface: #322f35; --inverse-primary: #65558f; --scrim: #000000;
-    --shadow: #000000;
-    --surface: #121214; --surface-bright: #38383b; --surface-dim: #121214; --surface-container-lowest: #0d0d0f; --surface-container-low: #1a1a1c;
-    --surface-container: #1e1e20; --surface-container-high: #29292b; --surface-container-highest: #343436;
-    --on-surface: #e4e4e6; --on-surface-variant: #c7c7cb; --outline: #909094; --outline-variant: #46464a; --inverse-surface: #e4e4e6; --inverse-on-surface: #303033;
-    /* neutrala ytor och text i mörkt tema: ingen ton av appens färg (användarens beslut 2026-12-12) */
-    --bg: var(--surface); --card: var(--surface-container); --line: var(--outline-variant); --muted: var(--on-surface-variant);
-  } }
-/* M3-tokens:end */
+/* Design v6 (2026-12-16): M3-färgschemat borttaget – neutrala ytor och typsnitt från glass.css, appens accent från :root överst. */
 
 /* Toppen tät (2026-12-12, minimalistiskt): namn och version små, på en rad (storleken i polish.css). */
 .topbar { padding-top: 6px; padding-bottom: 2px; }
+/* Design v6 (2026-12-16): personerna som cirklar överst på Ärenden; röd ring = har försenade, appens färg = vald. */
+.people-stories .g-story-in > span { font-size: 1.25rem; }
+.people-stories .ps-late .g-story-ring { background: var(--error); }
+.people-stories .g-new .g-story-ring { background: var(--primary); }
