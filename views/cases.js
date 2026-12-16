@@ -145,7 +145,9 @@ export function casesList() {
       st.length ? el('ul', { class: 'cases' }, st.map(caseRow)) : el('p', { class: 'muted small', text: 'Inga orörda ärenden.' })];
   }
   if (!q) return list0.length ? el('ul', { class: 'cases' }, list0.map(caseRow))
-    : el('p', { class: 'muted', text: all.length ? 'Inga ärenden med det filtret.' : 'Inga öppna ärenden. Tryck + Nytt ärende för att lägga till ett.' });
+    : all.length ? el('p', { class: 'muted', text: 'Inga ärenden med det filtret.' })
+      : el('div', { class: 'g-empty' }, el('span', { class: 'g-empty-ico', 'aria-hidden': 'true' }, self.Glass ? self.Glass.icon('clip') : '📋'),   // B37 (2026-12-16): tomt läge som Instagram
+        el('h3', { text: 'Inga öppna ärenden' }), el('p', { text: 'Tryck + Nytt ärende för att lägga till ett.' }));
   const open = list0.filter((c) => matchCase(c, q)), done = archReady() ? closedCases(S.state).filter((c) => matchCase(c, q)) : [];
   return [open.length ? el('ul', { class: 'cases' }, open.map(caseRow)) : null,
     done.length ? [el('h2', { class: 'sub-h', text: `Klara (${done.length})` }), el('ul', { class: 'cases' }, done.slice(0, 50).map(caseRow))] : null,

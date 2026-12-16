@@ -339,3 +339,4 @@ I18N.add({
   [/^💤 (\d+) orörda i (\d+) dagar$/, '💤 $1 untouched for $2 days'],
   [/^Orörda i (\d+) dagar \((\d+)\)$/, 'Untouched for $1 days ($2)'],
 ]);
+I18N.add({ 'Inga öppna ärenden': 'No open tasks', 'Tryck + Nytt ärende för att lägga till ett.': 'Tap + New task to add one.' });   // B37 (2026-12-16)

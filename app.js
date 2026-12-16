@@ -391,10 +391,14 @@ window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); S.in
 // replace the input and lose the chosen file).
 let filePick = false;
 app.addEventListener('click', (ev) => { if (ev.target.id === 'import-file') filePick = true; }, true);
+// D66 (2026-12-16): rita om när appen visas igen bara om dagen eller appens sparade data ändrats medan den var dold.
+const shownSig = () => { let s = today(); try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('sk.')) s += '|' + k + '=' + localStorage.getItem(k); } } catch { return Math.random(); } return s; };
+let hiddenSig = null;
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible') return;
+  if (document.visibilityState !== 'visible') { hiddenSig = shownSig(); return; }
   if (filePick) { filePick = false; return; }
-  if (!document.activeElement?.matches?.('input, textarea, select')) render();
+  const same = hiddenSig !== null && hiddenSig === shownSig(); hiddenSig = null;
+  if (!same && !document.activeElement?.matches?.('input, textarea, select')) render();
   setTimeout(maybeAskBackup, 300);
 });
 

@@ -256,12 +256,6 @@ export function storageUsed() {
   try { for (const k of [KEY, BROKEN_KEY, ARCH_KEY, ARCH_BROKEN]) { const v = localStorage.getItem(k); if (v) n += k.length + v.length; } } catch { /* blocked */ }
   return n;
 }
-// Rensa arkivet: closed cases archived before the date go to the Papperskorg. Returns how many.
-export function trashArchivedBefore(state, date, today) {
-  const old = state.cases.filter((c) => c.x && c.x < date);
-  for (const c of old) trashCase(state, c, today);
-  return old.length;
-}
 
 
 /* ---------- Cases ---------- */

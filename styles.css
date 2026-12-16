@@ -755,3 +755,6 @@ input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; u
 
 /* Toppen tät (2026-12-12, minimalistiskt): namn och version små, på en rad (storleken i polish.css). */
 .topbar { padding-top: 6px; padding-bottom: 2px; }
+
+/* Kontrasttestet (2026-12-16): siffran i menyns märke mörk på den ljusare röda färgen i mörkt läge (minst 4,5:1). */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabbar .tab .tab-badge { color: #2a0000; } }
