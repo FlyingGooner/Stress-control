@@ -310,7 +310,8 @@ I18N.add({
   [/^(\d+) kategorier$/, '$1 categories'],
   [/^Färg: (.+)$/, (g, tr) => `Colour: ${tr(g[1])}`],
   [/^Vad (rosa|grön|blå|orange|lila|turkos|röd|grå) betyder$/, (g, tr) => `What ${tr(g[1][0].toUpperCase() + g[1].slice(1)).toLowerCase()} means`],
-  [/^(\d+) mallar$/, '$1 templates'], [/^(\d+) personer$/, '$1 people'], [/^(\d+) st$/, '$1'],
+  [/^Task buddy v(.+) · inga externa anrop$/, 'Task buddy v$1 · no external requests'],   // 2026-12-18
+  [/^(\d+) mallar$/, '$1 templates'], [/^(\d+) personer$/, '$1 people'], [/^(\d+) mall$/, '$1 template'], [/^(\d+) person$/, '$1 person'], [/^(\d+) st$/, '$1'],
   [/^(\d+) ärenden$/, (g) => `${g[1]} task${g[1] === '1' ? '' : 's'}`],
   [/^Ärenden, (\d+) med deadline idag eller passerad$/, 'Tasks, $1 due today or overdue'],
   [/^Ärenden raderas (\d+) dagar efter att de tagits bort\.$/, 'Tasks are deleted $1 days after they were removed.'],

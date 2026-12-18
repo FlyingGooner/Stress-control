@@ -28,7 +28,7 @@ export function viewSettings() {
   const { tpls, people } = S.state;
   return [
     el('h1', { class: 'view-title', text: 'Inställningar' }),
-    group('cases', 'Ärenden', `Färger · ${tpls.length} mallar · ${people.length} personer`,
+    group('cases', 'Ärenden', `Färger · ${tpls.length} ${tpls.length === 1 ? 'mall' : 'mallar'} · ${people.length} ${people.length === 1 ? 'person' : 'personer'}`,
       // Mallar (2026-11-22): som rätterna i Fitness buddy – sparas från ett ärende, här bara byta namn och ta bort.
       sec('tpls', 'Mallar', tpls.length ? `${tpls.length} st` : 'Inga',
         el('p', { class: 'muted small', text: 'Spara ett ärende som mall med Spara som mall längst ner i ärendet. Under Nytt ärende kan du sedan starta från mallen, med beskrivning och delmål ifyllda.' }),
