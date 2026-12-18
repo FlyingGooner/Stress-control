@@ -19,7 +19,7 @@ export function viewSettings() {
     el('div', { class: 'set-body' }, kids));
   // A group is itself collapsible; its sections fold inside it. Add the app's own groups above Allmänt.
   const group = (id, title, hint, ...kids) => el('details', { class: 'set-group-wrap', 'data-sec': 'g-' + id, open: setOpen.has('g-' + id) },
-    el('summary', { class: 'set-group' }, el('span', { class: 'set-gtitle', text: title }), el('span', { class: 'set-hint', text: hint })), kids);
+    el('summary', { class: 'set-group' }, el('span', { class: 'set-gtitle', text: title }), el('span', { class: 'set-hint' }, hint.split(' · ').map((x, i) => [i ? '\u00a0· ' : null, el('span', { class: 'hint-seg', text: x })]))), kids);   // 2026-12-18: varje del hålls ihop, raden bryts bara efter ·
   const last = S.state.backup.last, old = !last || addDays(last, 30) <= today();
   const used = storageUsed(), full = used >= STORAGE_QUOTA * 0.8;
   const mb = (n) => { const d = n < 1e5 ? 2 : 1; return (n / 1e6).toLocaleString('sv-SE', { minimumFractionDigits: d, maximumFractionDigits: d }); };
