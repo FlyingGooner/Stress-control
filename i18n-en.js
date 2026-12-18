@@ -301,6 +301,7 @@ I18N.add({
   [/^(\d+) dagar sen( \d\d:\d\d)?$/, (g) => `${g[1]} days ago${g[2] || ''}`],
   [/^(idag|imorgon|igår|mån|tis|ons|tors|fre|lör|sön)( \d\d:\d\d)$/, (g, tr) => `${tr(g[1])}${g[2]}`],
   [/^✓ (?:k|K)lar (\d+\/\d+)$/, '✓ done $1'],
+  [/^Task buddy v(.+) · inga externa anrop$/, 'Task buddy v$1 · no external requests'],   // 2026-12-18
   [/^(.+) · (.+)$/, (g, tr) => `${tr(g[1])} · ${tr(g[2])}`],
   [/^👤 (.+)$/, (g, tr) => `👤 ${tr(g[1])}`],
   [/^(\d+) delmål$/, (g) => `${g[1]} sub-goal${g[1] === '1' ? '' : 's'}`],
@@ -310,7 +311,6 @@ I18N.add({
   [/^(\d+) kategorier$/, '$1 categories'],
   [/^Färg: (.+)$/, (g, tr) => `Colour: ${tr(g[1])}`],
   [/^Vad (rosa|grön|blå|orange|lila|turkos|röd|grå) betyder$/, (g, tr) => `What ${tr(g[1][0].toUpperCase() + g[1].slice(1)).toLowerCase()} means`],
-  [/^Task buddy v(.+) · inga externa anrop$/, 'Task buddy v$1 · no external requests'],   // 2026-12-18
   [/^(\d+) mallar$/, '$1 templates'], [/^(\d+) personer$/, '$1 people'], [/^(\d+) mall$/, '$1 template'], [/^(\d+) person$/, '$1 person'], [/^(\d+) st$/, '$1'],
   [/^(\d+) ärenden$/, (g) => `${g[1]} task${g[1] === '1' ? '' : 's'}`],
   [/^Ärenden, (\d+) med deadline idag eller passerad$/, 'Tasks, $1 due today or overdue'],
