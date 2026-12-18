@@ -762,3 +762,5 @@ input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; u
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabbar .tab .tab-badge { color: #2a0000; } }
 /* 2026-12-18: på bred skärm följer den flytande knappen innehållets högerkant (body max 520 px), inte fönstrets hörn */
 .new-case, .new-fab { right: max(16px, calc((100vw - 520px) / 2 + 16px)); }
+/* 2026-12-18: rubrikfältet är ett fyllt fält i v6 – texten får luft mot kanten som i övriga fält */
+input.case-h { padding: 8px 12px; }
