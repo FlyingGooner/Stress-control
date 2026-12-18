@@ -760,3 +760,5 @@ input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; u
 
 /* Kontrasttestet (2026-12-16): siffran i menyns märke mörk på den ljusare röda färgen i mörkt läge (minst 4,5:1). */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabbar .tab .tab-badge { color: #2a0000; } }
+/* 2026-12-18: på bred skärm följer den flytande knappen innehållets högerkant (body max 520 px), inte fönstrets hörn */
+.new-case, .new-fab { right: max(16px, calc((100vw - 520px) / 2 + 16px)); }
